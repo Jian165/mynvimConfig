@@ -12,8 +12,16 @@ vim.keymap.set("n", "<leader>di", function()
 	vim.diagnostic.open_float(nil, { focus = false })
 end, { desc = "Show line diagnostics" })
 
+vim.keymap.set("n", "]d", function()
+	vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Next diagnostic" })
+
+vim.keymap.set("n", "[d", function()
+	vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Previous diagnostic" })
+
 -- greatest remap ever
-vim.keymap.set("n", "<leadr>p", [["_dP]])
+vim.keymap.set("n", "<leader>p", [["_dP]])
 -- next greatest remap ever : asbjornHaland
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 vim.keymap.set({"n","v"}, "<leader>cp", [["+p]])
@@ -26,8 +34,14 @@ vim.keymap.set("i", "<C-c>", "<Esc>")
 
 vim.keymap.set("n", "Q", "<nop>")
 vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
-vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux new-window -n tmux-sessionizer<CR>")
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
+vim.keymap.set("n", "<leader>f", function()
+	local ok, conform = pcall(require, "conform")
+	if ok then
+		conform.format({ async = true, lsp_format = "fallback" })
+	else
+		vim.lsp.buf.format({ async = true })
+	end
+end, { desc = "Format buffer" })
 
 vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
 vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")

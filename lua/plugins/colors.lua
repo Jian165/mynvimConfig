@@ -3,9 +3,9 @@ local function enable_transparency()
 end
 return{
     {
-        "folke/tokyonight.nvim",
+        "rose-pine/neovim",
         config = function()
-            vim.cmd.colorscheme "tokyonight"
+            vim.cmd.colorscheme "rose-pine"
             enable_transparency()
         end
     },
@@ -15,7 +15,7 @@ return{
              'nvim-tree/nvim-web-devicons',
         },
         opts = {
-            theme = "tokyonight"
+            theme = "rose-pine"
         }
     }
 }
