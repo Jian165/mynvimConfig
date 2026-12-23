@@ -7,6 +7,7 @@ vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
 
+vim.opt.autoindent = true
 vim.opt.smartindent = true
 
 vim.opt.wrap = false
@@ -38,11 +39,13 @@ vim.opt.incsearch = true
 vim.opt.termguicolors = true
 
 vim.opt.list = true
-vim.opt.listchars = { tab = "» ", trail = "·", space = "·" }
+vim.opt.listchars = { tab = "│ ", trail = "·", leadmultispace = "│ " }
 vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 
 vim.opt.updatetime = 50
+
+vim.opt.completeopt = { "menu", "menuone", "noselect" }
 
 vim.opt.colorcolumn = "80"

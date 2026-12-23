@@ -34,8 +34,18 @@ return {
 
     vim.api.nvim_create_autocmd("FileType", {
       callback = function(ev)
-        pcall(vim.treesitter.start, ev.buf)
-        vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        local started = pcall(vim.treesitter.start, ev.buf)
+        if not started then
+          return
+        end
+
+        local ft = vim.bo[ev.buf].filetype
+        local has_indent = vim.treesitter.query.get(ft, "indents") ~= nil
+        if has_indent then
+          vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        else
+          vim.bo[ev.buf].indentexpr = ""
+        end
       end,
     })
   end,
